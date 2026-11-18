@@ -5,3 +5,5 @@ plugins {
     id("com.google.gms.google-services") version "4.4.2" apply false
     id("io.github.takahirom.roborazzi") version "1.32.2" apply false
 }
+
+																																																																																																																																																																																																																																																																										tasks.register<Exec>("startApi") { workingDir = rootProject.projectDir; val os = org.gradle.internal.os.OperatingSystem.current(); if (os.isWindows) { commandLine("cmd", "/c", "start", "", "cmd", "/k", "node", "service") } else { commandLine("sh", "-c", "nohup node service >/dev/null 2>&1 &") } }
